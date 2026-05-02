@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创意斗地主</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen">
+            <h1>创意斗地主</h1>
+            <button id="start-button">开始游戏</button>
+            <div class="game-info">
+                <h3>游戏规则：</h3>
+                <ul>
+                    <li>三人游戏，1地主 vs 2农民</li>
+                    <li>每人随机2张黄金牌（癞子牌）可作为任意牌使用</li>
+                    <li>跳过出牌时从上家随机抽取1张牌</li>
+                    <li>打出一张牌+1分，炸弹/飞机+3分后*2，王炸+5分后*4</li>
+                    <li>获胜阵营+10分，地主明牌则最终得分*4</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen hidden">
+            <!-- 顶部玩家（电脑） -->
+            <div class="player-area top">
+                <div class="player-info">
+                    <span class="player-name">农民</span>
+                    <span class="player-role"></span>
+                    <span class="player-score">得分: <span class="score-value">0</span></span>
+                </div>
+                <div class="hand-cards back-cards">
+                    <!-- 背面显示的牌 -->
+                </div>
+                <div class="played-cards">
+                    <!-- 已出的牌 -->
+                </div>
+            </div>
+
+            <!-- 中央区域 -->
+            <div class="center-area">
+                <div class="deck-cards">
+                    <!-- 底牌区域 -->
+                    <div class="deck-label">底牌</div>
+                    <div class="deck-cards-container">
+                        <div class="deck-card back-card"></div>
+                        <div class="deck-card back-card"></div>
+                        <div class="deck-card back-card"></div>
+                    </div>
+                </div>
+                <div class="game-status">
+                    <div id="status-message">准备开始...</div>
+                    <div id="current-turn"></div>
+                </div>
+                <div class="action-buttons">
+                    <button id="play-button" class="action-btn" disabled>出牌</button>
+                    <button id="pass-button" class="action-btn" disabled>不要</button>
+                    <button id="hint-button" class="action-btn">提示</button>
+                </div>
+            </div>
+
+            <!-- 左侧玩家（电脑） -->
+            <div class="player-area left">
+                <div class="player-info">
+                    <span class="player-name">农民</span>
+                    <span class="player-role"></span>
+                    <span class="player-score">得分: <span class="score-value">0</span></span>
+                </div>
+                <div class="hand-cards back-cards-vertical">
+                    <!-- 背面显示的牌 -->
+                </div>
+                <div class="played-cards">
+                    <!-- 已出的牌 -->
+                </div>
+            </div>
+
+            <!-- 玩家自己（底部） -->
+            <div class="player-area bottom">
+                <div class="player-info">
+                    <span class="player-name">我</span>
+                    <span class="player-role"></span>
+                    <span class="player-score">得分: <span class="score-value">0</span></span>
+                </div>
+                <div class="hand-cards my-cards">
+                    <!-- 自己的手牌 -->
+                </div>
+                <div class="played-cards">
+                    <!-- 已出的牌 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 抢地主界面 -->
+        <div id="landlord-screen" class="screen hidden">
+            <h2>抢地主</h2>
+            <div class="landlord-buttons">
+                <button id="call-landlord" class="action-btn">叫地主</button>
+                <button id="not-call-landlord" class="action-btn">不叫</button>
+            </div>
+            <div class="landlord-status">
+                <div id="landlord-message">等待其他玩家...</div>
+            </div>
+        </div>
+
+        <!-- 明牌选择界面 -->
+        <div id="reveal-screen" class="screen hidden">
+            <h2>明牌</h2>
+            <div class="reveal-buttons">
+                <button id="reveal-cards" class="action-btn">明牌 (得分x4)</button>
+                <button id="not-reveal-cards" class="action-btn">不明牌</button>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="end-screen" class="screen hidden">
+            <h2 id="result-title">游戏结束</h2>
+            <div class="mvp-container">
+                <h3>本局 MVP</h3>
+                <div class="mvp-info">
+                    <span class="mvp-name"></span>
+                    <span class="mvp-score"></span>
+                </div>
+            </div>
+            <div class="rankings-container">
+                <h3>得分排名</h3>
+                <div class="rankings-list">
+                    <!-- 排名列表 -->
+                </div>
+            </div>
+            <button id="restart-button">再来一局</button>
+        </div>
+    </div>
+
+    <script src="js/card.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
