@@ -91,39 +91,122 @@ body {
 #game-screen {
     display: grid;
     grid-template-areas: 
-        ". top ."
-        "left center bottom";
-    grid-template-rows: 1fr 2fr;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 10px;
-    padding: 10px;
+        "top top top"
+        "left center center"
+        "bottom bottom bottom";
+    grid-template-rows: 120px 1fr 180px;
+    grid-template-columns: 100px 1fr 0;
+    gap: 8px;
+    padding: 8px;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 /* 玩家区域 */
 .player-area {
     background-color: rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-    padding: 10px;
+    border-radius: 8px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .player-area.top {
     grid-area: top;
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 5px 15px;
+}
+
+.player-area.top .player-info {
+    order: 1;
+    width: auto;
+    margin-bottom: 0;
+    margin-right: 10px;
+}
+
+.player-area.top .hand-cards {
+    order: 2;
+    flex: 1;
+    min-height: 60px;
+    max-height: 80px;
+    margin: 0 10px;
+}
+
+.player-area.top .played-cards {
+    order: 3;
+    min-height: 60px;
+    margin-top: 0;
+    margin-left: 10px;
 }
 
 .player-area.left {
     grid-area: left;
     flex-direction: column;
+    padding: 5px;
+}
+
+.player-area.left .player-info {
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 5px;
+}
+
+.player-area.left .hand-cards {
+    min-height: 80px;
+    max-height: 150px;
+    margin-bottom: 5px;
+}
+
+.player-area.left .played-cards {
+    min-height: 50px;
+    margin-top: auto;
 }
 
 .player-area.bottom {
     grid-area: bottom;
     flex-direction: column;
+    padding: 5px 10px;
+}
+
+.player-area.bottom .player-info {
+    margin-bottom: 5px;
+}
+
+.player-area.bottom .hand-cards {
+    min-height: 90px;
+    max-height: 120px;
+    margin-bottom: 5px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+}
+
+.player-area.bottom .hand-cards::-webkit-scrollbar {
+    height: 6px;
+}
+
+.player-area.bottom .hand-cards::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.player-area.bottom .hand-cards::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.player-area.bottom .played-cards {
+    min-height: 50px;
+    margin-top: 0;
 }
 
 .player-info {
@@ -180,10 +263,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     background-color: rgba(0, 0, 0, 0.1);
-    border-radius: 10px;
-    padding: 20px;
+    border-radius: 8px;
+    padding: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.center-area > * {
+    flex-shrink: 0;
 }
 
 .deck-cards {
@@ -245,30 +334,31 @@ body {
 
 /* 扑克牌样式 */
 .card {
-    width: 60px;
-    height: 85px;
-    border-radius: 5px;
+    width: 50px;
+    height: 70px;
+    border-radius: 4px;
     background-color: white;
     color: black;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 5px;
+    padding: 3px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
     position: relative;
     transition: all 0.2s ease;
     cursor: pointer;
     font-weight: bold;
+    flex-shrink: 0;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 .card.selected {
-    transform: translateY(-20px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transform: translateY(-12px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
     border: 2px solid #f1c40f;
 }
 
@@ -302,14 +392,15 @@ body {
 
 /* 背面牌 */
 .back-card {
-    width: 50px;
-    height: 70px;
+    width: 40px;
+    height: 56px;
     background: linear-gradient(45deg, #8e44ad, #9b59b6);
-    border-radius: 5px;
+    border-radius: 4px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
     border: 2px solid #7d3c98;
     position: relative;
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .back-card::before {
@@ -318,10 +409,10 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 30px;
-    height: 40px;
+    width: 24px;
+    height: 32px;
     background: linear-gradient(45deg, #6c3483, #8e44ad);
-    border-radius: 3px;
+    border-radius: 2px;
     border: 1px solid #5b2c6f;
 }
 
@@ -446,36 +537,51 @@ body {
 /* 响应式设计 */
 @media (max-width: 1200px) {
     #game-screen {
-        grid-template-areas: 
-            "top"
-            "center"
-            "bottom"
-            "left";
-        grid-template-rows: auto auto auto auto;
-        grid-template-columns: 1fr;
+        grid-template-rows: 100px 1fr 160px;
+        grid-template-columns: 80px 1fr 0;
+    }
+    
+    .player-area.top {
+        padding: 5px 10px;
     }
     
     .player-area.left {
-        flex-direction: row;
+        padding: 3px;
     }
     
-    .back-cards-vertical {
-        flex-direction: row;
-        gap: -15px;
+    .player-area.bottom {
+        padding: 3px 8px;
     }
     
     .card {
-        width: 50px;
-        height: 70px;
-        font-size: 0.8rem;
+        width: 45px;
+        height: 63px;
+        font-size: 0.75rem;
     }
     
     .card .center {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+    }
+    
+    .back-card {
+        width: 35px;
+        height: 49px;
+    }
+    
+    .back-card::before {
+        width: 21px;
+        height: 28px;
     }
 }
 
 @media (max-width: 768px) {
+    #game-screen {
+        grid-template-rows: 80px 1fr 140px;
+        grid-template-columns: 70px 1fr 0;
+        gap: 5px;
+        padding: 5px;
+    }
+    
     #start-screen h1 {
         font-size: 2rem;
     }
@@ -488,25 +594,162 @@ body {
     .game-info {
         padding: 1rem;
         max-width: 90%;
+        margin-top: 1.5rem;
     }
     
     .action-buttons {
-        flex-direction: column;
-        gap: 10px;
+        flex-direction: row;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .action-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .player-area {
+        padding: 5px;
+        border-radius: 5px;
+    }
+    
+    .player-area.top {
+        padding: 3px 8px;
+    }
+    
+    .player-area.top .player-info {
+        font-size: 0.8rem;
+    }
+    
+    .player-area.left {
+        padding: 3px;
+    }
+    
+    .player-area.left .player-info {
+        font-size: 0.75rem;
+        gap: 2px;
+    }
+    
+    .player-area.bottom {
+        padding: 3px 5px;
+    }
+    
+    .player-info {
+        font-size: 0.8rem;
+        margin-bottom: 3px;
+    }
+    
+    .hand-cards {
+        min-height: 50px;
+    }
+    
+    .player-area.top .hand-cards {
+        min-height: 40px;
+        max-height: 60px;
+    }
+    
+    .player-area.left .hand-cards {
+        min-height: 60px;
+        max-height: 100px;
+    }
+    
+    .player-area.bottom .hand-cards {
+        min-height: 70px;
+        max-height: 90px;
+    }
+    
+    .played-cards {
+        min-height: 40px;
     }
     
     .card {
-        width: 45px;
-        height: 65px;
-        font-size: 0.7rem;
+        width: 38px;
+        height: 54px;
+        font-size: 0.65rem;
+        padding: 2px;
     }
     
     .card .center {
-        font-size: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .card.selected {
+        transform: translateY(-10px);
+    }
+    
+    .back-card {
+        width: 30px;
+        height: 42px;
+    }
+    
+    .back-card::before {
+        width: 18px;
+        height: 24px;
     }
     
     .my-cards {
-        gap: -20px;
+        gap: -18px;
+    }
+    
+    .deck-cards {
+        margin-bottom: 10px;
+    }
+    
+    .game-status {
+        margin-bottom: 10px;
+    }
+    
+    #status-message {
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    #game-screen {
+        grid-template-rows: 70px 1fr 120px;
+        grid-template-columns: 60px 1fr 0;
+        gap: 3px;
+        padding: 3px;
+    }
+    
+    .card {
+        width: 32px;
+        height: 45px;
+        font-size: 0.55rem;
+        padding: 1px;
+    }
+    
+    .card .center {
+        font-size: 0.75rem;
+    }
+    
+    .card.selected {
+        transform: translateY(-8px);
+    }
+    
+    .back-card {
+        width: 25px;
+        height: 35px;
+    }
+    
+    .back-card::before {
+        width: 15px;
+        height: 20px;
+    }
+    
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .player-info {
+        font-size: 0.7rem;
+    }
+    
+    .my-cards {
+        gap: -15px;
     }
 }
 
